@@ -26,8 +26,25 @@
   };
   const sectionDone = sec => exercisesOf(sec).every(e => exPassed(e.id));
   const unitDone = u => u.sections.every(sectionDone);
-  const unitUnlocked = idx => idx === 0 || unitDone(UNITS[idx - 1]);
-  const sectionUnlocked = (u, i) => i === 0 || sectionDone(u.sections[i - 1]);
+  /* Modalità docente (segreta): si attiva aprendo …/ciaoamore1/prof-roberto (o #/prof-roberto)
+     e si disattiva con …/esci-prof. Sblocca tutto senza toccare i progressi salvati. */
+  const PROF_KEY = 'ciaoamore1.prof';
+  let prof = false;
+  try { prof = localStorage.getItem(PROF_KEY) === '1'; } catch (e) {}
+  function setProf(on) {
+    prof = on;
+    try { on ? localStorage.setItem(PROF_KEY, '1') : localStorage.removeItem(PROF_KEY); } catch (e) {}
+    profBadge();
+  }
+  function profBadge() {
+    let b = document.getElementById('prof-badge');
+    if (!prof) { if (b) b.remove(); return; }
+    if (b) return;
+    b = el('<div class="prof-badge" id="prof-badge"><span>Modalità docente: tutto sbloccato</span><a href="#/esci-prof">Esci</a></div>');
+    document.body.appendChild(b);
+  }
+  const unitUnlocked = idx => prof || idx === 0 || unitDone(UNITS[idx - 1]);
+  const sectionUnlocked = (u, i) => prof || i === 0 || sectionDone(u.sections[i - 1]);
   const totalSections = UNITS.reduce((n, u) => n + u.sections.length, 0);
   const doneSections = () => UNITS.reduce((n, u) => n + u.sections.filter(sectionDone).length, 0);
 
@@ -65,8 +82,13 @@
 
   /* ---------------- router ---------------- */
   function route() {
-    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    let raw = location.hash.replace(/^#\/?/, '');
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    const parts = raw.split('/').filter(Boolean);
     window.scrollTo(0, 0);
+    const key = (parts[0] || '').toLowerCase().trim().replace(/[\s_+]+/g, '-');
+    if (key === 'prof-roberto') { setProf(true); toast('Modalità docente attiva: tutte le unità sono sbloccate.'); return location.replace('#/'); }
+    if (key === 'esci-prof') { setProf(false); toast('Modalità docente disattivata.'); return location.replace('#/'); }
     if (!parts.length) return renderHome();
     const m = parts[0].match(/^u(\d+)$/);
     if (!m) return renderHome();
@@ -455,5 +477,6 @@
       state = { ex: {}, notes: {} }; save(); location.hash = '#/'; route();
     }
   });
+  profBadge();
   route();
 })();

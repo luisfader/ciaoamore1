@@ -277,3 +277,8 @@ li.warn .fb { color: #8a5a00; }
 .b-audio-label { display: inline-flex; align-items: center; gap: 6px; font: 600 .92rem/1.2 var(--sans); color: var(--navy); }
 .b-audio audio { flex: 1 1 240px; min-width: 0; height: 40px; }
 .b-with-audio > .b-audio { margin-top: 0; }
+
+/* Modalità docente */
+.prof-badge { position: fixed; left: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 12px; background: var(--navy); color: #fff; border-radius: 99px; padding: 6px 8px 6px 16px; font: 600 .85rem/1.2 var(--sans); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.prof-badge a { color: var(--navy); background: var(--gold-pale); border-radius: 99px; padding: 6px 12px; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.prof-badge a:hover { background: #fff; }
