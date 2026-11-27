@@ -32,6 +32,7 @@ const UNITS = [
         blocks: [
           { t: 'h', text: '1. Leggi il testo' },
           { t: 'img', src: 'img/u1-roberto.webp', alt: 'Roberto a Venezia', w: 'md' },
+          { t: 'audio', src: 'audio/u1a-testo-roberto.mp3', title: 'Ascolta il testo' },
           { t: 'p', html: 'Ciao! Mi chiamo Roberto. Sono argentino, ma abito a Venezia. Sono archeologo e mi piace investigare i misteri della storia.' },
           { t: 'p', html: 'Amo le città antiche, i musei e i documenti misteriosi. Ogni giorno studio il passato e cerco nuove scoperte. Venezia è una città bellissima e piena di segreti. Per questo mi piace vivere qui.' },
           { t: 'box', title: 'Parole importanti', html: '<ul class="chips"><li>ciao</li><li>mi chiamo</li><li>abito</li><li>mi piace</li><li>città</li><li>qui</li></ul>' },
