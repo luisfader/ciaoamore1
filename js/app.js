@@ -259,8 +259,36 @@
     app.querySelectorAll('.page-steps span').forEach((sp, i) => sp.classList.toggle('done', sectionDone(u.sections[i])));
   }
 
+  /* Lettore audio: un blocco può avere `audio: 'audio/file.mp3'` (o `{src, title}`),
+     oppure si usa il blocco autonomo { t: 'audio', src, title? }. */
+  function audioPlayer(a) {
+    const src = typeof a === 'string' ? a : a.src;
+    const title = (typeof a === 'object' && a.title) || 'Ascolta';
+    return el(`<div class="b-audio"><span class="b-audio-label"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg>${esc(title)}</span><audio controls preload="none" src="${src}"></audio></div>`);
+  }
+  // Un solo audio alla volta.
+  document.addEventListener('play', e => {
+    if (e.target.tagName !== 'AUDIO') return;
+    document.querySelectorAll('audio').forEach(a => { if (a !== e.target) a.pause(); });
+  }, true);
+
   function renderBlock(b, u, s) {
+    const node = renderBlockInner(b, u, s);
+    if (!b.audio || b.t === 'audio') return node;
+    const player = audioPlayer(b.audio);
+    if (b.t === 'dialog') {
+      const h = node.querySelector('h3');
+      h ? h.after(player) : node.prepend(player);
+      return node;
+    }
+    const wrap = el('<div class="b-with-audio"></div>');
+    wrap.append(player, node);
+    return wrap;
+  }
+
+  function renderBlockInner(b, u, s) {
     switch (b.t) {
+      case 'audio': return audioPlayer(b);
       case 'h': return el(`<h2 class="b-h">${esc(b.text)}</h2>`);
       case 'p': return el(`<p class="b-p">${b.html}</p>`);
       case 'img': return el(`<figure class="b-img ${b.w ? 'w-' + b.w : ''}"><img src="${b.src}" alt="${esc(b.alt)}" loading="lazy">${b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : ''}</figure>`);

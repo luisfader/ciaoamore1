@@ -7,6 +7,8 @@
      box      riquadro {title, html}
      oral     attività orale non valutata {title, items}
      write    scrittura libera non valutata {id, title, html, lines}
+     audio    lettore audio autonomo {src, title?}
+     (qualsiasi blocco può avere anche audio: 'audio/file.mp3' → lettore sopra il blocco)
      ex       esercizio valutato:
                 kind 'choice' → items [{q, opts, a}]  (a = indice della risposta giusta)
                 kind 'fill'   → items [{q: 'testo con ___', a: ['risposta', 'variante']}]
@@ -713,7 +715,7 @@ const UNITS = [
         blocks: [
           { t: 'h', text: '1. Leggi il dialogo e rispondi' },
           { t: 'img', src: 'img/u3-alice-rosa.webp', alt: 'Alice e Rosa prendono un caffè al bar', w: 'md' },
-          { t: 'dialog', title: 'Dialogo: Alice e Rosa', lines: [
+          { t: 'dialog', title: 'Dialogo: Alice e Rosa', audio: 'audio/u3a-dialogo-alice-rosa.mp3', lines: [
             ['Alice', 'Ciao, Rosa! Come stai?'],
             ['Rosa', 'Ciao, Alice! Sto bene, grazie. E tu?'],
             ['Alice', 'Anch’io sto bene. Rosa, cosa fai nel tempo libero?'],

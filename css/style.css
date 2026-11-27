@@ -271,3 +271,9 @@ li.warn .fb { color: #8a5a00; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Audio */
+.b-audio { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #f1f3f7; border: 1px solid #d5dae5; border-radius: var(--radius); padding: 8px 12px; margin: 4px 0 12px; font-family: var(--sans); }
+.b-audio-label { display: inline-flex; align-items: center; gap: 6px; font: 600 .92rem/1.2 var(--sans); color: var(--navy); }
+.b-audio audio { flex: 1 1 240px; min-width: 0; height: 40px; }
+.b-with-audio > .b-audio { margin-top: 0; }
