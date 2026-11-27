@@ -90,6 +90,7 @@ const UNITS = [
           ] },
           { t: 'h', text: '4. Leggi e rispondi: Natalia si presenta' },
           { t: 'img', src: 'img/u1-natalia-gondola.webp', alt: 'Natalia in gondola', w: 'md' },
+          { t: 'audio', src: 'audio/u1a-testo-natalia.mp3', title: 'Ascolta il testo' },
           { t: 'p', html: 'Ciao! Mi chiamo Natalia. Sono veneziana e vivo a Venezia, una città antica, bella e piena di misteri.' },
           { t: 'p', html: 'Amo Venezia con tutto il cuore. Amo i canali, le gondole, le maschere, i ponti e i tramonti romantici. Per me, Venezia non è solo una città: è la mia casa.' },
           { t: 'p', html: 'Sono una donna elegante, tranquilla e un po’ misteriosa. Ho duecento anni. Sì, 200 (duecento) anni. Ma il mio cuore è giovane, e ogni giorno guardo Venezia come se fosse la prima volta.' },
